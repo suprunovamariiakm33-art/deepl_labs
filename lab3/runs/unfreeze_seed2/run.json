@@ -1,0 +1,205 @@
+{
+  "regime": "unfreeze",
+  "seed": 2,
+  "settings": {
+    "regime": "unfreeze",
+    "seed": 2,
+    "classes": [
+      "buildings",
+      "forest",
+      "glacier",
+      "mountain",
+      "sea",
+      "street"
+    ],
+    "transforms": {
+      "train": [
+        {
+          "RandomResizedCrop": {
+            "size": 160,
+            "scale": [
+              0.7,
+              1.0
+            ],
+            "ratio": [
+              0.75,
+              1.3333333333333333
+            ],
+            "interpolation": "bilinear",
+            "antialias": true
+          }
+        },
+        {
+          "RandomHorizontalFlip": {
+            "p": 0.5
+          }
+        },
+        "ToTensor",
+        {
+          "Normalize": {
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        }
+      ],
+      "validation_test": [
+        {
+          "Resize": {
+            "size": [
+              160,
+              160
+            ],
+            "interpolation": "bilinear",
+            "antialias": true
+          }
+        },
+        "ToTensor",
+        {
+          "Normalize": {
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        }
+      ],
+      "image_open": "PIL.Image.open(...).convert('RGB')"
+    },
+    "model": {
+      "arch": "torchvision.models.resnet18",
+      "weights": "ResNet18_Weights.IMAGENET1K_V1",
+      "fc": "torch.nn.Linear(512, 6), standard init",
+      "trainable_modules": [
+        "layer4",
+        "fc"
+      ],
+      "eval_modules_during_training": [
+        "conv1",
+        "bn1",
+        "layer1",
+        "layer2",
+        "layer3"
+      ],
+      "batchnorm": {
+        "momentum": 0.1,
+        "eps": 1e-05
+      },
+      "seeding": "torch.manual_seed(seed); np.random.seed(seed) before model construction"
+    },
+    "optimizer": {
+      "name": "torch.optim.AdamW",
+      "param_groups": [
+        {
+          "params": "fc",
+          "lr": 0.003
+        },
+        {
+          "params": "layer4",
+          "lr": 0.0003
+        }
+      ],
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "amsgrad": false,
+      "lr_schedule": null,
+      "grad_clipping": null
+    },
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "reduction": "mean",
+      "label_smoothing": 0.0,
+      "weight": null
+    },
+    "loop": {
+      "epochs": 8,
+      "steps_per_epoch": 38,
+      "total_steps": 304,
+      "train_loader": {
+        "batch_size": 32,
+        "shuffle": true,
+        "drop_last": false,
+        "num_workers": 0,
+        "generator": null,
+        "sampler": null
+      },
+      "eval_loader": {
+        "batch_size": 64,
+        "shuffle": false,
+        "num_workers": 0
+      },
+      "precision": "float32",
+      "mixed_precision": false,
+      "early_stopping": false,
+      "checkpoint_selection": "none, weights after epoch 8",
+      "epoch_loss": "sum_b L_b*|b| / 1200 (loss before optimizer step)",
+      "val_metric": "sklearn f1_score(average='macro') after every epoch"
+    }
+  },
+  "git": {
+    "commit": null,
+    "uncommitted_changes": true
+  },
+  "split_sha256": "d3a611aec41f6e335ab58287f10a443f3e0e35aa9adfefae662d48b15af567f9",
+  "env": {
+    "python": "3.14.6",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.4.4",
+    "device": "cpu",
+    "device_name": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "torch_num_threads": 6,
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "train_loss": [
+    0.5298937558134397,
+    0.18583244095245996,
+    0.15032484322786333,
+    0.10592102254430454,
+    0.1030881600578626,
+    0.09933805581647903,
+    0.06653675782804688,
+    0.05663387307276328
+  ],
+  "val_macro_f1": [
+    0.8791745511695989,
+    0.9071424029733057,
+    0.8982659400391935,
+    0.886909042710978,
+    0.8825863000561665,
+    0.8778752236000885,
+    0.8952363954480244,
+    0.8932646671737344
+  ],
+  "final_val_macro_f1": 0.8932646671737344,
+  "train_time_sec": 253.95502719999786,
+  "val_time_sec": 199.40259629999855,
+  "epoch_train_sec": [
+    24.907230799999525,
+    24.70700570000008,
+    25.052704199999425,
+    25.00721060000069,
+    25.003974899998866,
+    39.80356850000135,
+    51.04001809999863,
+    38.43331439999929
+  ],
+  "finished_at": "2026-11-29 00:41:53"
+}

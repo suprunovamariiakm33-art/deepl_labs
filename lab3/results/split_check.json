@@ -1,0 +1,110 @@
+{
+  "table": {
+    "buildings": {
+      "train": [
+        200,
+        1996761
+      ],
+      "validation": [
+        218,
+        4837323
+      ],
+      "test": [
+        219,
+        4837559
+      ]
+    },
+    "forest": {
+      "train": [
+        200,
+        2032625
+      ],
+      "validation": [
+        237,
+        5276962
+      ],
+      "test": [
+        237,
+        5291326
+      ]
+    },
+    "glacier": {
+      "train": [
+        200,
+        2183923
+      ],
+      "validation": [
+        276,
+        6135652
+      ],
+      "test": [
+        277,
+        6157250
+      ]
+    },
+    "mountain": {
+      "train": [
+        200,
+        1950345
+      ],
+      "validation": [
+        262,
+        5789535
+      ],
+      "test": [
+        263,
+        5849765
+      ]
+    },
+    "sea": {
+      "train": [
+        200,
+        1987613
+      ],
+      "validation": [
+        255,
+        5655068
+      ],
+      "test": [
+        255,
+        5668011
+      ]
+    },
+    "street": {
+      "train": [
+        200,
+        1841817
+      ],
+      "validation": [
+        250,
+        5541845
+      ],
+      "test": [
+        251,
+        5547533
+      ]
+    },
+    "Разом": {
+      "train": [
+        1200,
+        11993084
+      ],
+      "validation": [
+        1498,
+        33236385
+      ],
+      "test": [
+        1502,
+        33351444
+      ]
+    }
+  },
+  "all_match": true,
+  "overlap": {
+    "train&validation": 0,
+    "train&test": 0,
+    "validation&test": 0
+  },
+  "unique_files": true,
+  "sha256": "d3a611aec41f6e335ab58287f10a443f3e0e35aa9adfefae662d48b15af567f9"
+}

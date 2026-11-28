@@ -1,0 +1,192 @@
+{
+  "regime": "scratch",
+  "seed": 1,
+  "settings": {
+    "regime": "scratch",
+    "seed": 1,
+    "classes": [
+      "buildings",
+      "forest",
+      "glacier",
+      "mountain",
+      "sea",
+      "street"
+    ],
+    "transforms": {
+      "train": [
+        {
+          "RandomResizedCrop": {
+            "size": 160,
+            "scale": [
+              0.7,
+              1.0
+            ],
+            "ratio": [
+              0.75,
+              1.3333333333333333
+            ],
+            "interpolation": "bilinear",
+            "antialias": true
+          }
+        },
+        {
+          "RandomHorizontalFlip": {
+            "p": 0.5
+          }
+        },
+        "ToTensor",
+        {
+          "Normalize": {
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        }
+      ],
+      "validation_test": [
+        {
+          "Resize": {
+            "size": [
+              160,
+              160
+            ],
+            "interpolation": "bilinear",
+            "antialias": true
+          }
+        },
+        "ToTensor",
+        {
+          "Normalize": {
+            "mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        }
+      ],
+      "image_open": "PIL.Image.open(...).convert('RGB')"
+    },
+    "model": {
+      "arch": "torchvision.models.resnet18",
+      "weights": null,
+      "fc": "torch.nn.Linear(512, 6), standard init",
+      "trainable_modules": "all",
+      "eval_modules_during_training": [],
+      "batchnorm": {
+        "momentum": 0.1,
+        "eps": 1e-05
+      },
+      "seeding": "torch.manual_seed(seed); np.random.seed(seed) before model construction"
+    },
+    "optimizer": {
+      "name": "torch.optim.AdamW",
+      "param_groups": [
+        {
+          "params": "all",
+          "lr": 0.003
+        }
+      ],
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "amsgrad": false,
+      "lr_schedule": null,
+      "grad_clipping": null
+    },
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "reduction": "mean",
+      "label_smoothing": 0.0,
+      "weight": null
+    },
+    "loop": {
+      "epochs": 8,
+      "steps_per_epoch": 38,
+      "total_steps": 304,
+      "train_loader": {
+        "batch_size": 32,
+        "shuffle": true,
+        "drop_last": false,
+        "num_workers": 0,
+        "generator": null,
+        "sampler": null
+      },
+      "eval_loader": {
+        "batch_size": 64,
+        "shuffle": false,
+        "num_workers": 0
+      },
+      "precision": "float32",
+      "mixed_precision": false,
+      "early_stopping": false,
+      "checkpoint_selection": "none, weights after epoch 8",
+      "epoch_loss": "sum_b L_b*|b| / 1200 (loss before optimizer step)",
+      "val_metric": "sklearn f1_score(average='macro') after every epoch"
+    }
+  },
+  "git": {
+    "commit": null,
+    "uncommitted_changes": true
+  },
+  "split_sha256": "d3a611aec41f6e335ab58287f10a443f3e0e35aa9adfefae662d48b15af567f9",
+  "env": {
+    "python": "3.14.6",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.4.4",
+    "device": "cpu",
+    "device_name": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "torch_num_threads": 6,
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "train_loss": [
+    1.6892467085520426,
+    1.242358643213908,
+    1.1580863618850707,
+    1.1165358304977417,
+    1.0877213621139525,
+    1.0745143898328144,
+    1.0530985689163208,
+    0.9311860195795695
+  ],
+  "val_macro_f1": [
+    0.25577838827353944,
+    0.4248225064954845,
+    0.47285869225616084,
+    0.4816370134812545,
+    0.48603961204081964,
+    0.5684601148206461,
+    0.5831342096795207,
+    0.5889065768978266
+  ],
+  "final_val_macro_f1": 0.5889065768978266,
+  "train_time_sec": 545.8199469999986,
+  "val_time_sec": 6895.8439595,
+  "epoch_train_sec": [
+    82.32201940000004,
+    65.1833673000001,
+    56.41426199999978,
+    59.472291999999925,
+    65.99386090000007,
+    75.07534080000005,
+    57.976978699998654,
+    83.38182589999997
+  ],
+  "finished_at": "2026-11-29 00:09:18"
+}

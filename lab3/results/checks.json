@@ -1,0 +1,309 @@
+{
+  "L0": {
+    "ln6": 1.791759469228055,
+    "scratch": {
+      "L0": 2.1344404220581055,
+      "logit_std": 0.5041067004203796,
+      "mean_max_prob": 0.2856047749519348,
+      "pred_counts": [
+        27,
+        0,
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    "frozen": {
+      "L0": 2.215514898300171,
+      "logit_std": 0.6711766123771667,
+      "mean_max_prob": 0.3260469436645508,
+      "pred_counts": [
+        14,
+        7,
+        4,
+        1,
+        5,
+        1
+      ]
+    }
+  },
+  "params": {
+    "scratch": {
+      "total": 11179590,
+      "trainable": 11179590,
+      "groups": [
+        {
+          "name": "all",
+          "numel": 11179590,
+          "lr": 0.003,
+          "weight_decay": 0.0001
+        }
+      ],
+      "frozen_params_in_optimizer": 0,
+      "optimizer_equals_trainable": true
+    },
+    "frozen": {
+      "total": 11179590,
+      "trainable": 3078,
+      "groups": [
+        {
+          "name": "fc",
+          "numel": 3078,
+          "lr": 0.003,
+          "weight_decay": 0.0001
+        }
+      ],
+      "frozen_params_in_optimizer": 0,
+      "optimizer_equals_trainable": true
+    },
+    "unfreeze": {
+      "total": 11179590,
+      "trainable": 8396806,
+      "groups": [
+        {
+          "name": "fc",
+          "numel": 3078,
+          "lr": 0.003,
+          "weight_decay": 0.0001
+        },
+        {
+          "name": "layer4",
+          "numel": 8393728,
+          "lr": 0.0003,
+          "weight_decay": 0.0001
+        }
+      ],
+      "frozen_params_in_optimizer": 0,
+      "optimizer_equals_trainable": true
+    }
+  },
+  "params_match": true,
+  "five_steps": {
+    "frozen": {
+      "modules": {
+        "conv1": {
+          "params_changed": "ні",
+          "bn_stats_changed": "немає BN",
+          "matches_expected": "так"
+        },
+        "bn1": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer1": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer2": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer3": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer4": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "fc": {
+          "params_changed": "так",
+          "bn_stats_changed": "немає BN",
+          "matches_expected": "так"
+        }
+      },
+      "losses": [
+        2.215514898300171,
+        1.6834864616394043,
+        1.792789340019226,
+        1.4501128196716309,
+        1.2066601514816284
+      ]
+    },
+    "unfreeze": {
+      "modules": {
+        "conv1": {
+          "params_changed": "ні",
+          "bn_stats_changed": "немає BN",
+          "matches_expected": "так"
+        },
+        "bn1": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer1": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer2": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer3": {
+          "params_changed": "ні",
+          "bn_stats_changed": "ні",
+          "matches_expected": "так"
+        },
+        "layer4": {
+          "params_changed": "так",
+          "bn_stats_changed": "так",
+          "matches_expected": "так"
+        },
+        "fc": {
+          "params_changed": "так",
+          "bn_stats_changed": "немає BN",
+          "matches_expected": "так"
+        }
+      },
+      "losses": [
+        2.2069661617279053,
+        1.376380205154419,
+        1.4591022729873657,
+        0.9190647006034851,
+        0.5461078882217407
+      ]
+    }
+  },
+  "five_steps_all_match": true,
+  "bn_experiment": {
+    "modules": {
+      "conv1": {
+        "params_changed": "ні",
+        "bn_stats_changed": "немає BN"
+      },
+      "bn1": {
+        "params_changed": "ні",
+        "bn_stats_changed": "так"
+      },
+      "layer1": {
+        "params_changed": "ні",
+        "bn_stats_changed": "так"
+      },
+      "layer2": {
+        "params_changed": "ні",
+        "bn_stats_changed": "так"
+      },
+      "layer3": {
+        "params_changed": "ні",
+        "bn_stats_changed": "так"
+      },
+      "layer4": {
+        "params_changed": "ні",
+        "bn_stats_changed": "так"
+      },
+      "fc": {
+        "params_changed": "так",
+        "bn_stats_changed": "немає BN"
+      }
+    },
+    "layer1.0.bn1": {
+      "max_abs_d_running_mean": 0.08858203887939453,
+      "max_abs_d_running_var": 0.14839696884155273
+    },
+    "all_bn": {
+      "bn1": {
+        "max_abs_d_running_mean": 0.5700232982635498,
+        "max_abs_d_running_var": 1.4268765449523926
+      },
+      "layer1.0.bn1": {
+        "max_abs_d_running_mean": 0.08858203887939453,
+        "max_abs_d_running_var": 0.14839696884155273
+      },
+      "layer1.0.bn2": {
+        "max_abs_d_running_mean": 0.029675036668777466,
+        "max_abs_d_running_var": 0.06182792782783508
+      },
+      "layer1.1.bn1": {
+        "max_abs_d_running_mean": 0.07152605056762695,
+        "max_abs_d_running_var": 0.10541027784347534
+      },
+      "layer1.1.bn2": {
+        "max_abs_d_running_mean": 0.016383856534957886,
+        "max_abs_d_running_var": 0.018024832010269165
+      },
+      "layer2.0.bn1": {
+        "max_abs_d_running_mean": 0.057511091232299805,
+        "max_abs_d_running_var": 0.09404051303863525
+      },
+      "layer2.0.bn2": {
+        "max_abs_d_running_mean": 0.015710920095443726,
+        "max_abs_d_running_var": 0.029337182641029358
+      },
+      "layer2.0.downsample.1": {
+        "max_abs_d_running_mean": 0.028783142566680908,
+        "max_abs_d_running_var": 0.023591771721839905
+      },
+      "layer2.1.bn1": {
+        "max_abs_d_running_mean": 0.026062965393066406,
+        "max_abs_d_running_var": 0.035598814487457275
+      },
+      "layer2.1.bn2": {
+        "max_abs_d_running_mean": 0.0056258440017700195,
+        "max_abs_d_running_var": 0.005509182810783386
+      },
+      "layer3.0.bn1": {
+        "max_abs_d_running_mean": 0.027276158332824707,
+        "max_abs_d_running_var": 0.10517948865890503
+      },
+      "layer3.0.bn2": {
+        "max_abs_d_running_mean": 0.01952417939901352,
+        "max_abs_d_running_var": 0.03925903141498566
+      },
+      "layer3.0.downsample.1": {
+        "max_abs_d_running_mean": 0.005239828955382109,
+        "max_abs_d_running_var": 0.0027092359960079193
+      },
+      "layer3.1.bn1": {
+        "max_abs_d_running_mean": 0.04204922914505005,
+        "max_abs_d_running_var": 0.03897830843925476
+      },
+      "layer3.1.bn2": {
+        "max_abs_d_running_mean": 0.009300723671913147,
+        "max_abs_d_running_var": 0.009350268170237541
+      },
+      "layer4.0.bn1": {
+        "max_abs_d_running_mean": 0.08288252353668213,
+        "max_abs_d_running_var": 0.10172352194786072
+      },
+      "layer4.0.bn2": {
+        "max_abs_d_running_mean": 0.031994014978408813,
+        "max_abs_d_running_var": 0.012296868488192558
+      },
+      "layer4.0.downsample.1": {
+        "max_abs_d_running_mean": 0.013624399900436401,
+        "max_abs_d_running_var": 0.037062887102365494
+      },
+      "layer4.1.bn1": {
+        "max_abs_d_running_mean": 0.09106385707855225,
+        "max_abs_d_running_var": 0.05669005215167999
+      },
+      "layer4.1.bn2": {
+        "max_abs_d_running_mean": 0.007203161716461182,
+        "max_abs_d_running_var": 0.007362408563494682
+      }
+    },
+    "losses_model_train": [
+      2.194581985473633,
+      1.730296015739441,
+      1.9906069040298462,
+      1.7364449501037598,
+      1.4440677165985107
+    ],
+    "losses_set_train_mode": [
+      2.215514898300171,
+      1.6834864616394043,
+      1.792789340019226,
+      1.4501128196716309,
+      1.2066601514816284
+    ]
+  }
+}

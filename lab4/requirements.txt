@@ -1,0 +1,8 @@
+numpy==2.4.4
+scikit-learn==1.9.1
+torch==2.15.0
+torchvision==0.29.2
+onnx==1.23.2
+onnxruntime==1.32.0
+matplotlib==3.11.2
+pillow==12.2.0

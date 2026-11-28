@@ -1,0 +1,4 @@
+set,n,candidates,t_fast,t_slow,C_min,n_minima,tables_equal,passed,checks
+A,6,6,0.4,0.4,2,1,True,True,рівні оцінки 0.7 з різними мітками -> однаковий прогноз
+B,3,4,inf,inf,0,1,True,True,немає позитивних міток -> мінімум лише на +inf
+C,13,4,0.8,0.8,10,2,True,True,нічия C=10 на порогах 0.5 і 0.8 -> вибір більшого

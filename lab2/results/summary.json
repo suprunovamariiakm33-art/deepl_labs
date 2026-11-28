@@ -1,0 +1,340 @@
+{
+  "split": [
+    {
+      "split": "train",
+      "n": 170884,
+      "positives": 295,
+      "positive_fraction": 0.0017263172678542169
+    },
+    {
+      "split": "validation",
+      "n": 56961,
+      "positives": 98,
+      "positive_fraction": 0.0017204754130018785
+    },
+    {
+      "split": "test",
+      "n": 56962,
+      "positives": 99,
+      "positive_fraction": 0.0017380007724447878
+    }
+  ],
+  "validation_curves": {
+    "roc_auc": 0.97331771637308,
+    "average_precision": 0.7847274206415049,
+    "positive_fraction": 0.0017204754130018785
+  },
+  "threshold": {
+    "t_star": 0.031193897128105164,
+    "t_star_float32_hex": "588aff3c",
+    "rule": "fraud if s >= t_star",
+    "cost": "C = 10*FN + FP",
+    "tie_break": "largest threshold among minima",
+    "validation": {
+      "TP": 82,
+      "FP": 34,
+      "FN": 16,
+      "TN": 56829,
+      "C": 194
+    },
+    "n_candidates": 55971,
+    "n_thresholds_with_min_C": 1
+  },
+  "validation_rules": [
+    {
+      "rule": "Стандартний поріг",
+      "threshold": 0.5,
+      "TP": 71,
+      "FP": 9,
+      "FN": 27,
+      "TN": 56854,
+      "C": 279,
+      "precision": 0.8875,
+      "recall": 0.7244897959183674
+    },
+    {
+      "rule": "Мінімум вартості t*",
+      "threshold": 0.031193897128105164,
+      "TP": 82,
+      "FP": 34,
+      "FN": 16,
+      "TN": 56829,
+      "C": 194,
+      "precision": 0.7068965517241379,
+      "recall": 0.8367346938775511
+    },
+    {
+      "rule": "Усі негативні",
+      "threshold": Infinity,
+      "TP": 0,
+      "FP": 0,
+      "FN": 98,
+      "TN": 56863,
+      "C": 980,
+      "precision": NaN,
+      "recall": 0.0
+    },
+    {
+      "rule": "Теоретичний 1/11 (довідково)",
+      "threshold": 0.09090909090909091,
+      "TP": 79,
+      "FP": 13,
+      "FN": 19,
+      "TN": 56850,
+      "C": 203,
+      "precision": 0.8586956521739131,
+      "recall": 0.8061224489795918
+    },
+    {
+      "rule": "Усі позитивні (min s)",
+      "threshold": 0.0,
+      "TP": 98,
+      "FP": 56863,
+      "FN": 0,
+      "TN": 0,
+      "C": 56863,
+      "precision": 0.0017204754130018785,
+      "recall": 1.0
+    }
+  ],
+  "bootstrap_validation": {
+    "B": 1000,
+    "seed": 0,
+    "t_star_quantiles_5_25_50_75_95": [
+      0.024204371497035027,
+      0.031193897128105164,
+      0.03326814994215965,
+      0.04535480961203575,
+      0.2380436509847641
+    ],
+    "share_equal_to_t_star": 0.348,
+    "C_min_bootstrap_mean": 189.664,
+    "optimism_mean": 10.26,
+    "optimism_q05_q95": [
+      -58.0,
+      73.0
+    ]
+  },
+  "checks": {
+    "small_sets": [
+      {
+        "set": "A",
+        "n": 6,
+        "candidates": 6,
+        "t_fast": 0.4,
+        "t_slow": 0.4,
+        "C_min": 2,
+        "n_minima": 1,
+        "tables_equal": true,
+        "passed": true,
+        "checks": "рівні оцінки 0.7 з різними мітками -> однаковий прогноз"
+      },
+      {
+        "set": "B",
+        "n": 3,
+        "candidates": 4,
+        "t_fast": Infinity,
+        "t_slow": Infinity,
+        "C_min": 0,
+        "n_minima": 1,
+        "tables_equal": true,
+        "passed": true,
+        "checks": "немає позитивних міток -> мінімум лише на +inf"
+      },
+      {
+        "set": "C",
+        "n": 13,
+        "candidates": 4,
+        "t_fast": 0.8,
+        "t_slow": 0.8,
+        "C_min": 10,
+        "n_minima": 2,
+        "tables_equal": true,
+        "passed": true,
+        "checks": "нічия C=10 на порогах 0.5 і 0.8 -> вибір більшого"
+      }
+    ],
+    "random": {
+      "random_sets": 2000,
+      "seed": 123,
+      "sets_with_tied_minimum": 13,
+      "failures": 0
+    },
+    "full_validation_direct_equal": true
+  },
+  "test": [
+    {
+      "rule": "t* (з validation)",
+      "threshold": 0.031193897128105164,
+      "TP": 80,
+      "FP": 43,
+      "FN": 19,
+      "TN": 56820,
+      "C": 233,
+      "precision": 0.6504065040650406,
+      "recall": 0.8080808080808081
+    },
+    {
+      "rule": "0.5 (довідково)",
+      "threshold": 0.5,
+      "TP": 71,
+      "FP": 8,
+      "FN": 28,
+      "TN": 56855,
+      "C": 288,
+      "precision": 0.8987341772151899,
+      "recall": 0.7171717171717171
+    },
+    {
+      "rule": "+inf (довідково)",
+      "threshold": Infinity,
+      "TP": 0,
+      "FP": 0,
+      "FN": 99,
+      "TN": 56863,
+      "C": 990,
+      "precision": null,
+      "recall": 0.0
+    }
+  ],
+  "test_errors_first5": [
+    {
+      "csv_row": 460,
+      "error": "FP",
+      "label": 0,
+      "score": 0.19615858793258667,
+      "amount": 2.0,
+      "s_minus_t": 0.1649646908044815,
+      "logit": -1.4104785468777916,
+      "logit_minus_logit_t": 2.0253634739409634
+    },
+    {
+      "csv_row": 2961,
+      "error": "FP",
+      "label": 0,
+      "score": 0.08096079528331757,
+      "amount": 2.49,
+      "s_minus_t": 0.0497668981552124,
+      "logit": -2.429363752983606,
+      "logit_minus_logit_t": 1.0064782678351492
+    },
+    {
+      "csv_row": 10783,
+      "error": "FP",
+      "label": 0,
+      "score": 0.9663270711898804,
+      "amount": 89.99,
+      "s_minus_t": 0.9351331740617752,
+      "logit": 3.3568081447810423,
+      "logit_minus_logit_t": 6.792650165599797
+    },
+    {
+      "csv_row": 13405,
+      "error": "FP",
+      "label": 0,
+      "score": 0.9320316314697266,
+      "amount": 89.99,
+      "s_minus_t": 0.9008377343416214,
+      "logit": 2.6183243251757173,
+      "logit_minus_logit_t": 6.054166345994473
+    },
+    {
+      "csv_row": 13617,
+      "error": "FP",
+      "label": 0,
+      "score": 0.9227622151374817,
+      "amount": 89.99,
+      "s_minus_t": 0.8915683180093765,
+      "logit": 2.480482801058693,
+      "logit_minus_logit_t": 5.916324821877448
+    },
+    {
+      "csv_row": 10497,
+      "error": "FN",
+      "label": 1,
+      "score": 0.011464343406260014,
+      "amount": 3.79,
+      "s_minus_t": -0.01972955372184515,
+      "logit": -4.456983068111231,
+      "logit_minus_logit_t": -1.0211410472924753
+    },
+    {
+      "csv_row": 52521,
+      "error": "FN",
+      "label": 1,
+      "score": 0.006373129319399595,
+      "amount": 105.99,
+      "s_minus_t": -0.02482076780870557,
+      "logit": -5.049271146685867,
+      "logit_minus_logit_t": -1.6134291258671118
+    },
+    {
+      "csv_row": 55401,
+      "error": "FN",
+      "label": 1,
+      "score": 0.005641566123813391,
+      "amount": 1.0,
+      "s_minus_t": -0.025552331004291773,
+      "logit": -5.171936030627103,
+      "logit_minus_logit_t": -1.736094009808348
+    },
+    {
+      "csv_row": 91671,
+      "error": "FN",
+      "label": 1,
+      "score": 0.0005004241247661412,
+      "amount": 290.18,
+      "s_minus_t": -0.030693473003339022,
+      "logit": -7.599554020191411,
+      "logit_minus_logit_t": -4.163711999372655
+    },
+    {
+      "csv_row": 93486,
+      "error": "FN",
+      "label": 1,
+      "score": 0.01835152506828308,
+      "amount": 0.0,
+      "s_minus_t": -0.012842372059822083,
+      "logit": -3.9795205947318264,
+      "logit_minus_logit_t": -0.5436785739130712
+    }
+  ],
+  "test_groups": [
+    {
+      "kind": "TP",
+      "n": 80,
+      "amount_median": 8.255,
+      "amount_mean": 121.99275,
+      "amount_max": 1402.16,
+      "abs_logit_dist_median": 5.156019681618636,
+      "score_median": 0.8481216728687286
+    },
+    {
+      "kind": "FP",
+      "n": 43,
+      "amount_median": 2.49,
+      "amount_mean": 110.97930232558139,
+      "amount_max": 1000.0,
+      "abs_logit_dist_median": 0.6145419886480723,
+      "score_median": 0.05618395656347275
+    },
+    {
+      "kind": "FN",
+      "n": 19,
+      "amount_median": 33.76,
+      "amount_mean": 161.98526315789474,
+      "amount_max": 829.41,
+      "abs_logit_dist_median": 2.7395959249071153,
+      "score_median": 0.0020755778532475233
+    },
+    {
+      "kind": "TN",
+      "n": 56820,
+      "amount_median": 22.025,
+      "amount_mean": 88.92880130235832,
+      "amount_max": 18910.0,
+      "abs_logit_dist_median": 4.6914382167018465,
+      "score_median": 0.0002952832292066887
+    }
+  ]
+}

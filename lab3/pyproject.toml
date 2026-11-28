@@ -1,0 +1,26 @@
+[project]
+name = "lab3-transfer"
+version = "1.0.0"
+description = "ЛР3: три режими навчання ResNet-18 на малій вибірці Intel Image Classification"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.4.4",
+    "scikit-learn==1.9.1",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "matplotlib==3.11.2",
+    "pillow==12.2.0",
+]
+
+# CPU-збірка PyTorch (без CUDA-залежностей).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.uv]
+package = false

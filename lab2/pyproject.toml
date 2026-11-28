@@ -1,0 +1,24 @@
+[project]
+name = "lab2-threshold"
+version = "1.0.0"
+description = "ЛР2: поріг рішення під асиметричну ціну помилок (Credit Card Fraud)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.4.4",
+    "pandas==3.0.2",
+    "scikit-learn==1.9.1",
+    "torch==2.15.0",
+    "matplotlib==3.11.2",
+]
+
+# CPU-збірка PyTorch (без CUDA-залежностей); на результат не впливає.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.uv]
+package = false

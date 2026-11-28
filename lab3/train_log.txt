@@ -1,0 +1,72 @@
+=== scratch_seed1 ===
+  scratch seed1 епоха 1: loss 1.6892  val macro-F1 0.2558  (82 c навч. + 40 c val)
+  scratch seed1 епоха 2: loss 1.2424  val macro-F1 0.4248  (65 c навч. + 36 c val)
+  scratch seed1 епоха 3: loss 1.1581  val macro-F1 0.4729  (56 c навч. + 24 c val)
+  scratch seed1 епоха 4: loss 1.1165  val macro-F1 0.4816  (59 c навч. + 29 c val)
+  scratch seed1 епоха 5: loss 1.0877  val macro-F1 0.4860  (66 c навч. + 6690 c val)
+  scratch seed1 епоха 6: loss 1.0745  val macro-F1 0.5685  (75 c навч. + 25 c val)
+  scratch seed1 епоха 7: loss 1.0531  val macro-F1 0.5831  (58 c навч. + 26 c val)
+  scratch seed1 епоха 8: loss 0.9312  val macro-F1 0.5889  (83 c навч. + 25 c val)
+scratch_seed1: F = 0.5889, час навчання 546 c
+=== frozen_seed1 ===
+  frozen seed1 епоха 1: loss 0.6453  val macro-F1 0.8799  (49 c навч. + 53 c val)
+  frozen seed1 епоха 2: loss 0.2840  val macro-F1 0.8793  (23 c навч. + 24 c val)
+  frozen seed1 епоха 3: loss 0.2521  val macro-F1 0.8870  (22 c навч. + 25 c val)
+  frozen seed1 епоха 4: loss 0.2226  val macro-F1 0.8664  (39 c навч. + 26 c val)
+  frozen seed1 епоха 5: loss 0.2138  val macro-F1 0.8854  (39 c навч. + 25 c val)
+  frozen seed1 епоха 6: loss 0.2013  val macro-F1 0.8846  (16 c навч. + 26 c val)
+  frozen seed1 епоха 7: loss 0.1754  val macro-F1 0.8837  (20 c навч. + 25 c val)
+  frozen seed1 епоха 8: loss 0.1759  val macro-F1 0.8829  (19 c навч. + 22 c val)
+frozen_seed1: F = 0.8829, час навчання 228 c
+=== frozen_seed2 ===
+  frozen seed2 епоха 1: loss 0.6463  val macro-F1 0.8752  (19 c навч. + 23 c val)
+  frozen seed2 епоха 2: loss 0.2792  val macro-F1 0.8762  (19 c навч. + 25 c val)
+  frozen seed2 епоха 3: loss 0.2395  val macro-F1 0.8740  (21 c навч. + 24 c val)
+  frozen seed2 епоха 4: loss 0.2156  val macro-F1 0.8911  (19 c навч. + 22 c val)
+  frozen seed2 епоха 5: loss 0.2017  val macro-F1 0.8865  (18 c навч. + 22 c val)
+  frozen seed2 епоха 6: loss 0.1922  val macro-F1 0.8770  (19 c навч. + 22 c val)
+  frozen seed2 епоха 7: loss 0.1982  val macro-F1 0.8802  (19 c навч. + 22 c val)
+  frozen seed2 епоха 8: loss 0.1848  val macro-F1 0.8814  (18 c навч. + 21 c val)
+frozen_seed2: F = 0.8814, час навчання 151 c
+=== frozen_seed3 ===
+  frozen seed3 епоха 1: loss 0.6483  val macro-F1 0.8813  (18 c навч. + 21 c val)
+  frozen seed3 епоха 2: loss 0.2922  val macro-F1 0.8850  (36 c навч. + 32 c val)
+  frozen seed3 епоха 3: loss 0.2326  val macro-F1 0.8754  (18 c навч. + 22 c val)
+  frozen seed3 епоха 4: loss 0.2248  val macro-F1 0.8776  (18 c навч. + 21 c val)
+  frozen seed3 епоха 5: loss 0.2041  val macro-F1 0.8863  (18 c навч. + 21 c val)
+  frozen seed3 епоха 6: loss 0.1892  val macro-F1 0.8396  (18 c навч. + 21 c val)
+  frozen seed3 епоха 7: loss 0.1944  val macro-F1 0.8849  (18 c навч. + 21 c val)
+  frozen seed3 епоха 8: loss 0.1788  val macro-F1 0.8864  (18 c навч. + 22 c val)
+frozen_seed3: F = 0.8864, час навчання 163 c
+=== unfreeze_seed1 ===
+  unfreeze seed1 епоха 1: loss 0.5553  val macro-F1 0.8932  (25 c навч. + 21 c val)
+  unfreeze seed1 епоха 2: loss 0.1698  val macro-F1 0.9001  (25 c навч. + 21 c val)
+  unfreeze seed1 епоха 3: loss 0.1373  val macro-F1 0.8882  (25 c навч. + 21 c val)
+  unfreeze seed1 епоха 4: loss 0.1341  val macro-F1 0.8762  (25 c навч. + 21 c val)
+  unfreeze seed1 епоха 5: loss 0.1332  val macro-F1 0.8951  (25 c навч. + 21 c val)
+  unfreeze seed1 епоха 6: loss 0.0679  val macro-F1 0.8839  (25 c навч. + 21 c val)
+  unfreeze seed1 епоха 7: loss 0.0953  val macro-F1 0.8974  (25 c навч. + 21 c val)
+  unfreeze seed1 епоха 8: loss 0.0820  val macro-F1 0.8728  (25 c навч. + 21 c val)
+unfreeze_seed1: F = 0.8728, час навчання 200 c
+=== unfreeze_seed2 ===
+  unfreeze seed2 епоха 1: loss 0.5299  val macro-F1 0.8792  (25 c навч. + 21 c val)
+  unfreeze seed2 епоха 2: loss 0.1858  val macro-F1 0.9071  (25 c навч. + 22 c val)
+  unfreeze seed2 епоха 3: loss 0.1503  val macro-F1 0.8983  (25 c навч. + 21 c val)
+  unfreeze seed2 епоха 4: loss 0.1059  val macro-F1 0.8869  (25 c навч. + 21 c val)
+  unfreeze seed2 епоха 5: loss 0.1031  val macro-F1 0.8826  (25 c навч. + 23 c val)
+  unfreeze seed2 епоха 6: loss 0.0993  val macro-F1 0.8779  (40 c навч. + 25 c val)
+  unfreeze seed2 епоха 7: loss 0.0665  val macro-F1 0.8952  (51 c навч. + 41 c val)
+  unfreeze seed2 епоха 8: loss 0.0566  val macro-F1 0.8933  (38 c навч. + 26 c val)
+unfreeze_seed2: F = 0.8933, час навчання 254 c
+=== unfreeze_seed3 ===
+  unfreeze seed3 епоха 1: loss 0.5107  val macro-F1 0.7944  (26 c навч. + 21 c val)
+  unfreeze seed3 епоха 2: loss 0.2127  val macro-F1 0.8725  (26 c навч. + 21 c val)
+  unfreeze seed3 епоха 3: loss 0.1208  val macro-F1 0.8976  (26 c навч. + 22 c val)
+  unfreeze seed3 епоха 4: loss 0.1182  val macro-F1 0.8888  (26 c навч. + 21 c val)
+  unfreeze seed3 епоха 5: loss 0.0849  val macro-F1 0.9075  (25 c навч. + 21 c val)
+  unfreeze seed3 епоха 6: loss 0.0679  val macro-F1 0.8891  (26 c навч. + 22 c val)
+  unfreeze seed3 епоха 7: loss 0.1016  val macro-F1 0.8710  (26 c навч. + 21 c val)
+  unfreeze seed3 епоха 8: loss 0.1058  val macro-F1 0.8457  (26 c навч. + 22 c val)
+unfreeze_seed3: F = 0.8457, час навчання 205 c
+Середні F за режимами: {'scratch': 0.5889065768978266, 'frozen': 0.8835646092852786, 'unfreeze': 0.870597496111723}; вибрано frozen seed3 (F = 0.8864)
+Збережено lab3_model.pt
